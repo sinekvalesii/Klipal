@@ -39,6 +39,19 @@ Motor varsayılan olarak yalnızca `https://sinekvalesii.github.io` adresinden g
 
 Motor kapalıyken site açılır ama indirme çalışmaz; ziyaretçiye bunu söyleyen bir uyarı çıkar.
 
+## 7/24 ücretsiz sunucu (Oracle Cloud)
+
+Sunucuyu oluştururken **Show advanced options → Management → Paste cloud-init script** kutusuna şunu yapıştır:
+
+```
+#!/bin/bash
+curl -fsSL https://raw.githubusercontent.com/sinekvalesii/Klipal/main/kur.sh | bash
+```
+
+Betik Docker, Klipal ve otomatik https (Caddy) kurar; motor adresi `https://IP-ADRESİ.sslip.io` olur (IP'deki noktalar yerine tire: `140.238.1.2` → `https://140-238-1-2.sslip.io`). Klipal her pazartesi gece kendini günceller ve sunucu yeniden başlasa da kendiliğinden açılır.
+
+Oracle panelinde ayrıca **Networking → Virtual Cloud Networks → (ağın) → Security Lists → Default → Add Ingress Rules** ile `0.0.0.0/0`, TCP, hedef port `80,443` kuralı ekle.
+
 ## Otomatik iş akışları (GitHub Actions)
 
 | İş akışı | Ne zaman | Ne yapar |
